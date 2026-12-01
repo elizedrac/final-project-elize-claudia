@@ -8,28 +8,28 @@
 [ext_resource type="PackedScene" path="res://ball.tscn" id="10_ball"]
 [ext_resource type="PackedScene" path="res://target.tscn" id="10_target"]
 [ext_resource type="Script" path="res://score_counter.gd" id="11_score"]
+[ext_resource type="Shader" path="res://sky_dusk.gdshader" id="12_sky"]
 
-[sub_resource type="ProceduralSkyMaterial" id="PanoramaSkyMaterial_m6rx7"]
-sky_top_color = Color(0.35, 0.55, 0.85, 1)
-sky_horizon_color = Color(0.8, 0.86, 0.92, 1)
-ground_bottom_color = Color(0.35, 0.36, 0.38, 1)
-ground_horizon_color = Color(0.8, 0.86, 0.92, 1)
+[sub_resource type="ShaderMaterial" id="PanoramaSkyMaterial_m6rx7"]
+shader = ExtResource("12_sky")
 
 [sub_resource type="Sky" id="Sky_48t4u"]
 sky_material = SubResource("PanoramaSkyMaterial_m6rx7")
+radiance_size = 1
 
 [sub_resource type="Environment" id="Environment_ceu5d"]
 background_mode = 2
 sky = SubResource("Sky_48t4u")
-ambient_light_source = 3
-ambient_light_color = Color(0.344865, 0.331296, 0.323753, 1)
-ambient_light_sky_contribution = 0.96
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.52, 0.72, 1)
+ambient_light_energy = 0.9
 reflected_light_source = 2
 tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.55, 0.3, 0.45, 1)
+fog_sky_affect = 0.0
 fog_sun_scatter = 0.37
-fog_density = 0.5523
-fog_height = 355.61
-fog_height_density = 16.0
+fog_density = 0.015
 volumetric_fog_emission = Color(0.841079, 0.306387, 0.701808, 1)
 volumetric_fog_emission_energy = 677.95
 volumetric_fog_gi_inject = 3.98
@@ -68,7 +68,7 @@ environment = SubResource("Environment_ceu5d")
 
 [node name="(SUN) DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1899932675]
 transform = Transform3D(0.941099, 0.149319, -0.303374, 0, 0.897211, 0.441601, 0.33813, -0.415591, 0.844365, 0.031306, 4.796374, 1.594164)
-light_color = Color(1, 1, 0.909804, 1)
+light_color = Color(1, 0.82, 0.78, 1)
 light_indirect_energy = 2.802
 light_volumetric_fog_energy = 3.237
 light_angular_distance = 0.5
