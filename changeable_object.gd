@@ -24,6 +24,10 @@ const SHAPE_PATHS: Array[String] = [
 
 ## Meshes loaded once and shared by every object.
 static var _shape_meshes: Array[Mesh] = []
+## Collision shape for each mesh, built once and shared.
+static var _collision_shapes: Dictionary = {}
+
+@onready var _collision: CollisionShape3D = $Body/CollisionShape3D
 
 var _material: StandardMaterial3D
 var _base_scale: Vector3
@@ -37,6 +41,7 @@ func _ready() -> void:
 	# Replace the placeholder box with a random shape, keeping its bottom in place.
 	var bottom: float = _bottom_y()
 	mesh = _shape_meshes.pick_random()
+	_update_collision()
 	_set_bottom_y(bottom)
 	# Own material per instance, so instances never share one.
 	_material = StandardMaterial3D.new()
@@ -67,11 +72,20 @@ func on_look_away() -> void:
 	var bottom: float = _bottom_y()
 	if change_shape:
 		mesh = _pick_new_shape(mesh)
+		_update_collision()
 	if change_color:
 		_material.albedo_color = _pick_new_color(_material.albedo_color)
 	if change_size:
 		scale = _base_scale * randf_range(min_scale, max_scale)
 	_set_bottom_y(bottom)
+
+
+## Gives the physics body a solid collision shape matching the current mesh,
+## so balls bounce off it and the player can't walk through it.
+func _update_collision() -> void:
+	if not _collision_shapes.has(mesh):
+		_collision_shapes[mesh] = mesh.create_convex_shape()
+	_collision.shape = _collision_shapes[mesh]
 
 
 ## Random shape that is never the current one.
