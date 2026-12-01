@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://target.tscn" id="10_target"]
 [ext_resource type="Script" path="res://score_counter.gd" id="11_score"]
 [ext_resource type="Shader" path="res://sky_dusk.gdshader" id="12_sky"]
+[ext_resource type="Script" path="res://mirror_room.gd" id="13_mirror"]
 
 [sub_resource type="ShaderMaterial" id="PanoramaSkyMaterial_m6rx7"]
 shader = ExtResource("12_sky")
@@ -200,3 +201,6 @@ text = "Score: 0"
 font_size = 64
 outline_size = 16
 script = ExtResource("11_score")
+
+[node name="MirrorRoom" type="Node3D" parent="."]
+script = ExtResource("13_mirror")
