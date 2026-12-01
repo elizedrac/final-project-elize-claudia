@@ -1,13 +1,17 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://target_shift.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://target.glb" id="2_model"]
+[ext_resource type="Script" path="res://target_hit_zone.gd" id="3_hit"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_board"]
 size = Vector3(1.06, 1.06, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gaze"]
 size = Vector3(1.1, 1.1, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hit"]
+size = Vector3(1.12, 1.12, 0.4)
 
 [node name="Target" type="Node3D"]
 script = ExtResource("1_script")
@@ -40,5 +44,15 @@ monitoring = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GazeTarget"]
 shape = SubResource("BoxShape3D_gaze")
+
+[node name="HitZone" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("3_hit")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.08)
+shape = SubResource("BoxShape3D_hit")
 
 [editable path="Model"]
